@@ -6,6 +6,8 @@ Control one or more authorized Windows **Target PCs** (Agent) from the AI client
 
 This first release uses pinned TLS 1.3 with a unique leaf certificate per installation. A bearer token grants command, file and desktop access with the Target PC user’s rights. Use trusted devices, review tool calls and never expose the Target PC to the internet. See [SECURITY.md](SECURITY.md).
 
+> **Anti-cheat notice:** This personal open-source build has no commercial code-signing certificate and includes remote input (`SendInput`), screen capture, and process inspection. **Fully close `LanPilot-Agent.exe` on the Target PC before launching online or multiplayer games with anti-cheat** (such as ACE, EAC, BattlEye, Vanguard, or GameGuard), and never use remote input or automation against online games. Because no background service is installed, closing the window exits cleanly.
+
 **Use your preferred model and sign-in method.** Any client with standard MCP tool support can use a subscription login, your own OpenAI, Anthropic or DeepSeek API key, a third-party API relay, or local models in Ollama or LM Studio. You can also use the CLI directly. Model credentials stay with your client; pairing with the Target PC is still required.
 
 ## Windows x64 · install once per PC
