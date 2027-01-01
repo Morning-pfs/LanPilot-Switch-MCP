@@ -1,0 +1,81 @@
+LanPilot Switch v1.0.0   /   Windows x64
+English  ·  简体中文  ·  日本語  ·  繁體中文
+
+English
+Verify the release. Run install_lanpilot.cmd or extract each ZIP to a separate private
+folder with _internal. Never expose the Target PC to the internet.
+Target PC (Agent)
+    Start LanPilot-Agent.exe as a standard user. Allow the Private LAN rules only
+    if needed. Approve UAC for the firewall action. Select Pair new PC (60 s).
+Controller PC (Client)
+    In LanPilot-Setup.exe, scan a trusted Private LAN or enter the Target PC’s IPv4
+    and port. Use a unique alias and all six digits. Pair on a directly connected
+    physical LAN. Verify and save, or close AI apps, review selections, connect and
+    restart apps. Check the device list. With multiple Target PCs, call
+    remote_list_hosts and pass host every time. Stage approved files in
+    LanPilot-Transfers\<host_id>\. Keep the same Windows account for DPAPI. Verify
+    certificate changes on the Target PC before re-pairing.
+Target PC: Read-only blocks changes and commands; files, screens and clipboard remain readable.
+Controller PC: Codex defaults to writes. Use approve only for trusted automation; auto uses client policy.
+Optional tunnel, off at startup. Copy the Controller PC’s tunnel IP. On the Target PC select
+the virtual interface, enter that single IP and approve the TCP /32 rule. Bind the Target PC’s
+tunnel IP on the Controller PC. No tunnel pairing. Both paths use pinned TLS 1.3. Waiting or
+idle for 15 minutes pauses the Target PC.
+Ctrl+Alt+F12 (fallback Ctrl+Alt+F11) only pauses the Target PC. Click Resume on the Target PC
+to resume. Rotate the Target PC’s token after unpairing.
+Disable the tunnel and remove LAN rules before moving the Target PC Agent. Close it to disconnect.
+
+简体中文
+核验发布文件，运行 install_lanpilot.cmd 或将各 ZIP 解压到独立私有目录，保留 _internal。切勿映射到公网。
+被控机（Agent）
+    普通权限启动 LanPilot-Agent.exe。需要时放行专用网络规则，仅为本次防火墙操作批准 UAC。
+    点「配对新电脑（60 秒）」。首次配对须在物理直连局域网完成。
+控制机（Client）
+    打开 LanPilot-Setup.exe，在可信专用网络主动扫描或手填被控机的 IPv4 和端口。
+    输入唯一别名和 6 位码，验证并保存。接入 AI 前关闭客户端，核对勾选项，完成后重启客户端。
+    查看设备清单。多台时先调用 remote_list_hosts，每次明确指定 host。仅将允许发送的数据放入
+    LanPilot-Transfers\<host_id>\。DPAPI 绑定当前 Windows 用户。换证书时先在被控机核实再重新配对。
+被控机：只读模式阻止修改和命令执行，仍允许读取文件、屏幕和剪贴板。
+控制机：Codex 默认 writes。approve 仅限可信自动化，auto 按客户端策略确认。
+可选异地组网每次启动默认关闭。复制控制机隧道 IP，在被控机选择虚拟网卡，粘贴该单个 IP，批准 TCP /32 规则。
+在控制机绑定被控机隧道 IP。禁止异地配对，双地址使用同一 TLS 1.3 证书钉扎。等待或空闲 15 分钟自动暂停。
+被控机按 Ctrl+Alt+F12（备用 Ctrl+Alt+F11）只能急停，恢复须点击被控机面板的恢复按钮。解绑后在被控机刷新密钥。
+移动被控端程序前先关闭异地并清理，再移除局域网规则。关闭被控机窗口即断开。
+
+日本語
+配布物を検証し、install_lanpilot.cmd を実行するか、各 ZIP を _internal と一緒に個別の専用フォルダーに
+展開します。インターネットには公開しないでください。
+被制御側 PC（Agent）
+    一般ユーザーで LanPilot-Agent.exe を起動します。必要な場合だけプライベート LAN 規則を許可し、
+    規則操作の UAC を承認します。新しい PC のペアリング（60 秒）を開始します。
+制御側 PC（Client）
+    LanPilot-Setup.exe で信頼できるプライベート LAN を検索するか被制御側 PC の IPv4 とポートを入力します。
+    直結した物理 LAN で固有の別名と 6 桁を入力し、確認して保存します。AI の登録前にアプリを閉じ、
+    選択を確認し、登録後に再起動します。端末一覧で状態を確認します。複数台では remote_list_hosts を
+    呼び、毎回 host を指定します。承認したデータのみ LanPilot-Transfers\<host_id>\ に置きます。
+    DPAPI は同じ Windows アカウントを使います。証明書の変更は被制御側 PC で確認してから再登録してください。
+被制御側 PC：読み取り専用では変更やコマンド実行を拒否します。ファイル、画面、クリップボードは取得できます。
+制御側 PC：Codex の初期値は writes です。approve は信頼できる自動処理のみ、auto はクライアントの方針に従います。
+トンネルは起動時に無効です。制御側 PC のトンネル IP をコピーし、被制御側 PC で仮想アダプターとその IP だけを
+指定して TCP /32 規則を承認します。制御側 PC に被制御側 PC のトンネル IP を登録します。トンネルでのペアリングは
+禁止です。両経路で同じ TLS 1.3 証明書を固定します。待機または無操作 15 分で停止します。被制御側 PC の
+Ctrl+Alt+F12（予備 Ctrl+Alt+F11）は緊急停止専用です。再開は被制御側 PC 本体の画面で行います。
+登録解除後に被制御側 PC のトークンを更新します。移動前にトンネルを無効にして LAN 規則を削除します。
+被制御側 PC の画面を閉じると切断されます。
+
+繁體中文
+驗證發布檔案，執行 install_lanpilot.cmd 或將各 ZIP 解壓縮到獨立私人目錄，保留 _internal。請勿公開至網際網路。
+被控機（Agent）
+    一般權限啟動 LanPilot-Agent.exe。需要時放行私人網路規則，僅為本次防火牆操作核准 UAC。
+    啟動新電腦配對（60 秒）。首次配對須在實體直連區域網路完成。
+控制機（Client）
+    開啟 LanPilot-Setup.exe，在信任的私人網路主動掃描或手動輸入被控機的 IPv4 與連接埠。
+    輸入唯一別名與 6 位數字碼，驗證並儲存。先關閉 AI 用戶端，確認選項，設定後重新啟動用戶端。
+    查看裝置清單。多台時先呼叫 remote_list_hosts，每次明確指定 host。僅將允許傳送的資料放入
+    LanPilot-Transfers\<host_id>\。DPAPI 綁定目前 Windows 使用者。更換憑證時先在被控機核實再重新配對。
+被控機：唯讀模式阻止修改和命令執行，仍允許讀取檔案、螢幕和剪貼簿。
+控制機：Codex 預設 writes。approve 僅限可信任的自動化，auto 依用戶端原則確認。
+異地組網每次啟動預設關閉。複製控制機通道 IP，在被控機選擇虛擬網卡，貼上該單一 IP，核准 TCP /32 規則。
+在控制機綁定被控機通道 IP。禁止異地配對，雙位址使用同一 TLS 1.3 固定憑證。等待或閒置 15 分鐘自動暫停。
+被控機使用 Ctrl+Alt+F12（備用 Ctrl+Alt+F11）只能緊急暫停，請按被控機本機面板的恢復按鈕。解除配對後在被控機更新金鑰。
+移動被控端程式前先關閉異地並清理，再移除區域網路規則。關閉被控機視窗即斷開。
